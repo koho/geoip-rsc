@@ -118,8 +118,8 @@ export function parseIPv4Cidrs(text) {
 export function buildRscScript(table, cidrs) {
   const cidrList = cidrs.map((c) => `"${c}"`).join(";");
   return [
-    `:local tb "${table}"`,
-    `:local cidrs {${cidrList}}`,
+    `:local tb "${table}";`,
+    `:local cidrs {${cidrList}};`,
     RSC_SCRIPT_FOOTER,
   ].join("\n");
 }
